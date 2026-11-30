@@ -15,11 +15,9 @@ public class Main {
      */
     public static void main(String[] args) {
 System.out.println("A : Simon NEWTON");
-System.out.println("B : a completer");
+System.out.println("B : Nathan DUCHESNE");
 System.out.println("C : a completer");
 }
 }
         // TODO code application logic here
-    }
-    
-}
+ 
