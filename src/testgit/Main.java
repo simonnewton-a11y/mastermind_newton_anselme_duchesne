@@ -20,9 +20,15 @@ System.out.println("Vous allez devoir trouver une combinaison de 4 couleurs.");
 System.out.println("Il y a " + Couleur.values().length + " couleurs");
 System.out.println("ROUGE, BLEU, VERT, JAUNE, ORANGE, MAUVE");
 System.out.println("Une couleur peut se repeter plusieurs fois dans le code");
-Combinaison secrete = Combinaison.aleatoire();
-System.out.println("Combinaison secrete : " + secrete);
-System.out.println("Premiere couleur : " + secrete.getCouleur(0));
+Combinaison secrete = new Combinaison(new Couleur[]{Couleur.ROUGE, Couleur.BLEU, Couleur.VERT, Couleur.JAUNE});
+
+Combinaison test1 = new Combinaison(new Couleur[]{Couleur.ROUGE, Couleur.VERT, Couleur.BLEU, Couleur.ORANGE});
+System.out.println("Test 1 : bien places = " + secrete.bienPlaces(test1) + ", mal places = " + secrete.malPlaces(test1));
+
+Combinaison test2 = new Combinaison(new Couleur[]{Couleur.ROUGE, Couleur.ROUGE, Couleur.ROUGE, Couleur.ROUGE});
+System.out.println("Test 2 : bien places = " + secrete.bienPlaces(test2) + ", mal places = " + secrete.malPlaces(test2));
+
+System.out.println("Test 3 : bien places = " + secrete.bienPlaces(secrete) + ", mal places = " + secrete.malPlaces(secrete));
 }
 
 }

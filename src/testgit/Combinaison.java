@@ -38,4 +38,36 @@ public class Combinaison {
         }
         return texte;
     }
+        // Compte les couleurs bien placées (même couleur, même position)
+    public int bienPlaces(Combinaison autre) {
+        int compteur = 0;
+        for (int i = 0; i < TAILLE; i++) {
+            if (couleurs[i] == autre.getCouleur(i)) {
+                compteur++;
+            }
+        }
+        return compteur;
+    }
+
+    // Compte les couleurs présentes mais mal placées
+    public int malPlaces(Combinaison autre) {
+        int nbCouleurs = Couleur.values().length;
+        int[] nbDansSecret = new int[nbCouleurs];
+        int[] nbDansPropo = new int[nbCouleurs];
+
+        // On compte combien de fois chaque couleur apparaît dans chaque combinaison
+        for (int i = 0; i < TAILLE; i++) {
+            nbDansSecret[couleurs[i].ordinal()]++;
+            nbDansPropo[autre.getCouleur(i).ordinal()]++;
+        }
+
+        // Pour chaque couleur, on garde le plus petit des deux nombres
+        int communes = 0;
+        for (int c = 0; c < nbCouleurs; c++) {
+            communes = communes + Math.min(nbDansSecret[c], nbDansPropo[c]);
+        }
+
+        // Les couleurs communes qui ne sont pas bien placées sont mal placées
+        return communes - bienPlaces(autre);
+    }
 }
