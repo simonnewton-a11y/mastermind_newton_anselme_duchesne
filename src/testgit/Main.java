@@ -12,13 +12,13 @@ public class Main {
         System.out.println("Bonjour, bienvenue dans le MasterMind de la Team Raquettes");
         System.out.println("Je vais vous expliquer les regles :");
         System.out.println("Vous allez devoir trouver une combinaison de " + Combinaison.TAILLE + " couleurs.");
-        System.out.println("Il y a " + Couleur.values().length + " couleurs");  
+        System.out.println("Il y a " + Couleur.values().length + " couleurs");
         System.out.println("Couleurs possibles : ROUGE, BLEU, VERT, JAUNE, ORANGE, MAUVE");
         System.out.println("Une couleur peut se repeter plusieurs fois dans le code.");
-        System.out.println("Pour t'aider a trouver la combinaison secrete, tu vas avoir 2 informations a chaque proposition que tu fais");
-        System.out.println("Le nombre de couleurs bien place ");
-        System.out.println("Le nombre de couleurs mal place ");
-        System.out.println("Tapez " + Combinaison.TAILLE + " initiales de couleurs separees par des espaces, par exemple : R B V J");
+        System.out.println("Pour t'aider a trouver la combinaison secrete, tu vas avoir 2 informations a chaque proposition que tu fais :");
+        System.out.println("- Le nombre de couleurs bien placees");
+        System.out.println("- Le nombre de couleurs mal placees");
+        System.out.println("Tapez " + Combinaison.TAILLE + " initiales de couleurs collees, par exemple : RBVJ");
         System.out.println("Vous avez " + ESSAIS_MAX + " essais.");
         System.out.println();
 
@@ -51,31 +51,40 @@ public class Main {
     // Demande une combinaison au joueur, et redemande tant que la saisie est invalide
     private static Combinaison lireCombinaison(Scanner clavier) {
         while (true) {
-            System.out.print("Que choisir entre R B V J O ou M ? ");
-            System.out.print("Ta proposition : ");
-            String ligne = clavier.nextLine().trim();
-            String[] mots = ligne.split("\\s+");
+            System.out.print("Ta proposition (R B V J O M) : ");
+            String ligne = clavier.nextLine().trim().toUpperCase().replace(" ", "");
 
-            if (mots.length != Combinaison.TAILLE) {
-                System.out.println("Il faut exactement " + Combinaison.TAILLE + " couleurs.");
+            if (ligne.length() != Combinaison.TAILLE) {
+                System.out.println("Il faut exactement " + Combinaison.TAILLE + " lettres.");
                 continue;
             }
 
             Couleur[] couleurs = new Couleur[Combinaison.TAILLE];
             boolean valide = true;
-            for (int i = 0; i < mots.length; i++) {
-                try {
-                    couleurs[i] = Couleur.valueOf(mots[i].toUpperCase());
-                } catch (IllegalArgumentException e) {
-                    System.out.println("Couleur inconnue : " + mots[i]);
+            for (int i = 0; i < ligne.length(); i++) {
+                char lettre = ligne.charAt(i);
+                Couleur c = depuisInitiale(lettre);
+                if (c == null) {
+                    System.out.println("Lettre inconnue : " + lettre);
                     valide = false;
                     break;
                 }
+                couleurs[i] = c;
             }
 
             if (valide) {
                 return new Combinaison(couleurs);
             }
         }
+    }
+
+    // Retourne la couleur dont la premiere lettre est 'lettre' (ou null si aucune)
+    private static Couleur depuisInitiale(char lettre) {
+        for (Couleur c : Couleur.values()) {
+            if (c.name().charAt(0) == lettre) {
+                return c;
+            }
+        }
+        return null;
     }
 }
