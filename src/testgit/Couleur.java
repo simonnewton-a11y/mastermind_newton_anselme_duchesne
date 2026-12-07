@@ -1,5 +1,5 @@
 package testgit;
 
 public enum Couleur {
-    ROUGE, BLEU, VERT, JAUNE, ORANGE, MAUVE
+    R, B, V, J, O, M
 }
