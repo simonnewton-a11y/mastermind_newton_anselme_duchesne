@@ -14,9 +14,9 @@ public class Main {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-System.out.println("A : Simon NEWTON");
-System.out.println("B : Nathan DUCHESNE");
-System.out.println("C : Paul Anselme-Martin");
+Couleur c = Couleur.BLEU;
+System.out.println("Ma couleur : " + c);
+System.out.println("Il y a " + Couleur.values().length + " couleurs");
 }
 
 }
