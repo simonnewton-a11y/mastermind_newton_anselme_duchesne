@@ -21,8 +21,8 @@ System.out.println("Il y a " + Couleur.values().length + " couleurs");
 System.out.println("ROUGE, BLEU, VERT, JAUNE, ORANGE, MAUVE");
 System.out.println("Une couleur peut se repeter plusieurs fois dans le code");
 Combinaison secrete = Combinaison.aleatoire();
-System.out.println("Combinaison secrète : " + secrete);
-System.out.println("Première couleur : " + secrete.getCouleur(0));
+System.out.println("Combinaison secrete : " + secrete);
+System.out.println("Premiere couleur : " + secrete.getCouleur(0));
 }
 
 }
