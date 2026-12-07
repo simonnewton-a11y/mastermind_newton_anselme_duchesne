@@ -19,7 +19,7 @@ System.out.println("Bonjour, bienvenue dans le MasterMind de la Team Raquettes")
 System.out.println("Vous allez devoir trouver une combinaison de 4 couleurs.");
 System.out.println("Il y a " + Couleur.values().length + " couleurs");
 System.out.println("ROUGE, BLEU, VERT, JAUNE, ORANGE, MAUVE");
-System.out.println("Une couleur peut se répéter plusieurs fois dans le code");
+System.out.println("Une couleur peut se repeter plusieurs fois dans le code");
 }
 
 }
