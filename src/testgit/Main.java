@@ -10,9 +10,14 @@ public class Main {
         Scanner clavier = new Scanner(System.in);
 
         System.out.println("Bonjour, bienvenue dans le MasterMind de la Team Raquettes");
+        System.out.println("Je vais vous expliquer les regles :");
         System.out.println("Vous allez devoir trouver une combinaison de " + Combinaison.TAILLE + " couleurs.");
+        System.out.println("Il y a " + Couleur.values().length + " couleurs");  
         System.out.println("Couleurs possibles : ROUGE, BLEU, VERT, JAUNE, ORANGE, MAUVE");
         System.out.println("Une couleur peut se repeter plusieurs fois dans le code.");
+        System.out.println("Pour t'aider à trouver la combinaison secrete, tu vas avoir 2 informations à chaque proposition que tu fais");
+System.out.println("Le nombre de couleurs bien place BP");
+System.out.println("Le nombre de couleurs mal place MP");
         System.out.println("Tapez vos " + Combinaison.TAILLE + " couleurs separees par des espaces, par exemple : rouge bleu vert jaune");
         System.out.println("Vous avez " + ESSAIS_MAX + " essais.");
         System.out.println();
