@@ -15,7 +15,7 @@ public class Main {
         System.out.println("Il y a " + Couleur.values().length + " couleurs");  
         System.out.println("Couleurs possibles : ROUGE, BLEU, VERT, JAUNE, ORANGE, MAUVE");
         System.out.println("Une couleur peut se repeter plusieurs fois dans le code.");
-        System.out.println("Pour t'aider à trouver la combinaison secrete, tu vas avoir 2 informations à chaque proposition que tu fais");
+        System.out.println("Pour t'aider a trouver la combinaison secrete, tu vas avoir 2 informations à chaque proposition que tu fais");
         System.out.println("Le nombre de couleurs bien place BP");
         System.out.println("Le nombre de couleurs mal place MP");
         System.out.println("Tapez " + Combinaison.TAILLE + " initiales de couleurs separees par des espaces, par exemple : R B V J");
