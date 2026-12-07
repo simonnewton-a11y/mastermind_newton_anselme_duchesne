@@ -51,6 +51,7 @@ public class Main {
     // Demande une combinaison au joueur, et redemande tant que la saisie est invalide
     private static Combinaison lireCombinaison(Scanner clavier) {
         while (true) {
+            System.out.print("Que choisir entre R B V J O ou M ? ");
             System.out.print("Ta proposition : ");
             String ligne = clavier.nextLine().trim();
             String[] mots = ligne.split("\\s+");
