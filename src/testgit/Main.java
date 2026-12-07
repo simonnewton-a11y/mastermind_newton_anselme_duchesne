@@ -17,6 +17,7 @@ public class Main {
 Couleur c = Couleur.BLEU;
 System.out.println("Ma couleur : " + c);
 System.out.println("Il y a " + Couleur.values().length + " couleurs");
+System.out.println("ROUGE, BLEU, VERT, JAUNE, ORANGE, MAUVE");
 }
 
 }
