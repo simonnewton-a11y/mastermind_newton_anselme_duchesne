@@ -29,48 +29,104 @@ public class FenetreJeu extends javax.swing.JFrame {
 
         zonePlateau = new javax.swing.JPanel();
         zoneBrouillon = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
         zoneCouleur = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Mastermind");
+
+        jLabel2.setText("Proposition en proposition ");
 
         javax.swing.GroupLayout zoneBrouillonLayout = new javax.swing.GroupLayout(zoneBrouillon);
         zoneBrouillon.setLayout(zoneBrouillonLayout);
         zoneBrouillonLayout.setHorizontalGroup(
             zoneBrouillonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, zoneBrouillonLayout.createSequentialGroup()
+                .addContainerGap(204, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addContainerGap())
         );
         zoneBrouillonLayout.setVerticalGroup(
             zoneBrouillonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 40, Short.MAX_VALUE)
+            .addGroup(zoneBrouillonLayout.createSequentialGroup()
+                .addComponent(jLabel2)
+                .addGap(0, 24, Short.MAX_VALUE))
         );
+
+        jLabel1.setText("Couleurs");
 
         javax.swing.GroupLayout zoneCouleurLayout = new javax.swing.GroupLayout(zoneCouleur);
         zoneCouleur.setLayout(zoneCouleurLayout);
         zoneCouleurLayout.setHorizontalGroup(
             zoneCouleurLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 280, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, zoneCouleurLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addGap(25, 25, 25))
         );
         zoneCouleurLayout.setVerticalGroup(
             zoneCouleurLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 80, Short.MAX_VALUE)
+            .addGroup(zoneCouleurLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addContainerGap(58, Short.MAX_VALUE))
         );
+
+        jLabel3.setText("lblEtat");
+
+        jLabel4.setText("lblSecret");
+
+        jButton1.setText("Retirer le dernier");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
+        jButton2.setText("Valider");
+
+        jButton3.setText("Rejouer");
 
         javax.swing.GroupLayout zonePlateauLayout = new javax.swing.GroupLayout(zonePlateau);
         zonePlateau.setLayout(zonePlateauLayout);
         zonePlateauLayout.setHorizontalGroup(
-            zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(zonePlateauLayout.createSequentialGroup()
-                .addGap(0, 190, Short.MAX_VALUE)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(zoneCouleur, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(zoneBrouillon, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, zonePlateauLayout.createSequentialGroup()
+                .addGap(35, 35, 35)
+                .addComponent(jButton1)
+                .addGap(30, 30, 30)
+                .addGroup(zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(zonePlateauLayout.createSequentialGroup()
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(zonePlateauLayout.createSequentialGroup()
+                        .addComponent(jButton2)
+                        .addGap(60, 60, 60)
+                        .addComponent(jButton3)))
+                .addContainerGap(51, Short.MAX_VALUE))
         );
         zonePlateauLayout.setVerticalGroup(
             zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, zonePlateauLayout.createSequentialGroup()
                 .addComponent(zoneCouleur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 330, Short.MAX_VALUE)
+                .addGap(1, 1, 1)
+                .addGroup(zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel4))
+                .addGap(21, 21, 21)
+                .addGroup(zonePlateauLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton1)
+                    .addComponent(jButton2)
+                    .addComponent(jButton3))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 265, Short.MAX_VALUE)
                 .addComponent(zoneBrouillon, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -91,6 +147,10 @@ public class FenetreJeu extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -118,6 +178,13 @@ public class FenetreJeu extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel zoneBrouillon;
     private javax.swing.JPanel zoneCouleur;
     private javax.swing.JPanel zonePlateau;
