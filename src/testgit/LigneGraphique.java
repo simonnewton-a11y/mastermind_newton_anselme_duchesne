@@ -5,7 +5,7 @@
 package testgit;
 import java.awt.GridLayout;
 import javax.swing.*;
-import testgit.Essai;
+
 /**
  *
  * @author paulo
@@ -18,18 +18,23 @@ public class LigneGraphique extends JPanel{
 
     public LigneGraphique(int numero) {
         setLayout(new GridLayout(1, 7, 4, 0));
+        
         add(new JLabel(String.valueOf(numero), SwingConstants.CENTER));
+        
         for (int i = 0; i < pions.length; i++) {
             pions[i] = new PionGraphique();
             add(pions[i]);
         }
+        
         add(bp);
         add(mp);
     }
 
     public void afficher(Essai essai) {
+        
         for (int i = 0; i < pions.length; i++) {
-            String code = essai == null ? "" : essai.getProposition().couleurA(i);
+            String code = essai == null ? "" : essai.getProposition().getCouleur(i).name();
+            
             pions[i].afficher(code);
         }
         bp.setText(essai == null ? "-"
