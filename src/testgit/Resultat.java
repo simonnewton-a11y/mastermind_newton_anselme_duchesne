@@ -4,10 +4,6 @@
  */
 package testgit;
 
-/**
- *
- * @author paulo
- */
 public class Resultat {
     
      private final int bienPlaces;
