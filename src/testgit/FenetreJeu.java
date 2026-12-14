@@ -1,16 +1,30 @@
 package testgit;
 
+import javax.swing.*;
+import java.awt.GridLayout;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
 /**
  *
  * @author table
  */
 public class FenetreJeu extends javax.swing.JFrame {
-    
+
+    // Combinaison en cours de préparation
+    private final StringBuilder brouillon = new StringBuilder();
+
+    // Les 10 lignes du plateau
+    private final LigneGraphique[] lignes = new LigneGraphique[10];
+
+    // Les 4 pions du brouillon
+    private final PionGraphique[] apercu = new PionGraphique[4];
+
+    // Les 6 boutons de couleur
+    private final JButton[] boutonsCouleur = new JButton[Couleur.values().length];
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
 
     /**
@@ -18,8 +32,86 @@ public class FenetreJeu extends javax.swing.JFrame {
      */
     public FenetreJeu() {
         initComponents();
+        construireComposants();
+        pack();
     }
 
+    private void construireComposants() {
+
+    // 1. Construction du plateau
+
+    zonePlateau.setLayout(new GridLayout(lignes.length + 1, 1, 0, 3));
+
+    JPanel entete = new JPanel(new GridLayout(1, 7, 4, 0));
+
+    for (String titre : new String[]{
+        "Essai", "P1", "P2", "P3", "P4", "BP", "MP"
+    }) {
+        entete.add(new JLabel(titre, SwingConstants.CENTER));
+    }
+
+    zonePlateau.add(entete);
+
+    // Création des 10 lignes
+
+    for (int i = 0; i < lignes.length; i++) {
+
+        lignes[i] = new LigneGraphique(i + 1);
+
+        lignes[i].afficher(null);
+
+        zonePlateau.add(lignes[i]);
+    }
+
+
+    // 2. Construction du brouillon
+
+    zoneBrouillon.setLayout(new GridLayout(1, 4, 3, 0));
+
+    for (int i = 0; i < apercu.length; i++) {
+
+        apercu[i] = new PionGraphique();
+
+        apercu[i].afficher(".");
+
+        zoneBrouillon.add(apercu[i]);
+    }
+
+
+    // 3. Construction des boutons de couleur
+
+    zoneCouleur.setLayout(new GridLayout(2, 3, 3, 3));
+
+    Couleur[] couleurs = Couleur.values();
+
+    for (int i = 0; i < boutonsCouleur.length; i++) {
+
+        final String code = couleurs[i].name();
+
+        JButton bouton = new JButton(code);
+
+        bouton.setBackground(PionGraphique.fond(code));
+        bouton.setForeground(PionGraphique.encre(code));
+        bouton.setOpaque(true);
+
+        bouton.addActionListener(e -> ajouter(code));
+
+        boutonsCouleur[i] = bouton;
+
+        zoneCouleur.add(bouton);
+    }
+ 
+}
+    
+  private void ajouter(String code) {
+
+}  
+    
+    
+    
+    
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
