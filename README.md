@@ -1,5 +1,21 @@
-NEWTON Simon, ANSELME-MARTIN Paul, DUCHESNE Nathan 
-Projet CP0 Mastermind
-L'objectif est de permettre à un utilisateur de jouer au mastermind tout seul contre l'ordinateur. 
-Le joueur doit donc trouver une suite de 4 couleurs en un minimum d'essais en se basant sur les réponses de l'ordinateur.
-L'ordinateur doit lui fournir 2 informations : le nombre de BP, les pions bien placés et le nombre de MP, les pions mal placés.
+# Mastermind
+
+Projet réalisé par Simon NEWTON, Paul ANSELME-MARTIN et Nathan DUCHESNE.
+
+## Contexte
+C'est un projet du cours de CPO (Conception et Programmation Objet). Nous l'avons fait à trois, en utilisant GitHub pour partager notre travail et garder l'historique.
+
+## Objectifs
+Créer un jeu de Mastermind où un joueur affronte l'ordinateur. Il doit trouver une suite de 4 couleurs cachée, avec le moins d'essais possible.
+
+## Fonctionnalités réalisées
+- L'ordinateur choisit une suite de 4 couleurs
+- Le joueur propose des couleurs
+- L'ordinateur indique le nombre de pions bien placés (BP) et mal placés (MP)
+- Le jeu a une interface graphique (une fenêtre avec des boutons)
+
+## Technologies utilisées
+- Java : le langage du code
+- Swing : l'outil Java qui fait la fenêtre
+- NetBeans : le logiciel pour écrire et lancer le code
+- Git et GitHub : pour sauvegarder et partager le projet
