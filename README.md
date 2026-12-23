@@ -19,3 +19,8 @@ Créer un jeu de Mastermind où un joueur affronte l'ordinateur. Il doit trouver
 - Swing : l'outil Java qui fait la fenêtre
 - NetBeans : le logiciel pour écrire et lancer le code
 - Git et GitHub : pour sauvegarder et partager le projet
+  
+## Comment ouvrir et lancer le jeu
+1. Télécharger le projet (bouton vert « Code » puis « Download ZIP ») et le décompresser.
+2. Dans NetBeans : File > Open Project, puis choisir le dossier.
+3. Cliquer sur le bouton vert « Run » (ou touche F6).
